@@ -1,0 +1,28 @@
+name: QEvents
+version: 1.0.0
+main: com.qevents.QEvents
+api-version: 1.16
+author: exalina1337
+description: Modern event system with Discord integration
+website: https://github.com/exalina1337/qevents-plugin
+
+commands:
+  qevents:
+    description: Main QEvents command
+    aliases: [events, etkinlik]
+    usage: /qevents
+  qevent:
+    description: Event management command
+    aliases: [event, etkinlik]
+    usage: /qevent <start|stop|list|info> [event]
+
+permissions:
+  qevents.use:
+    description: Use QEvents commands
+    default: true
+  qevents.admin:
+    description: Admin commands
+    default: op
+  qevents.manage:
+    description: Manage events
+    default: op

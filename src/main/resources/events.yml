@@ -1,0 +1,47 @@
+# ╔═══════════════════════════════════════════════════════════╗
+# ║                QEvents - Event Tanımları                  ║
+# ║         Özel eventlerinizi buradan yapılandırın          ║
+# ╚═══════════════════════════════════════════════════════════╝
+
+# Event Tanımlama Şablonu:
+# event-id:
+#   enabled: true/false
+#   display-name: "Görünen İsim"
+#   description: "Event açıklaması"
+#   command: "komut"  # /event start komut
+#   duration: 10  # Dakika
+#   auto-start: true  # Otomatik başlatma sistemine dahil
+#   start-times: ["14:00", "18:00"]  # Otomatik başlatma saatleri
+#   discord:
+#     icon: "🎪"
+#     color: "#3498db"
+#     image-url: "https://..."
+
+events:
+  # ═══════════════════════════════════════════════════════════
+  #                    ÖRNEK ETKİNLİK
+  # ═══════════════════════════════════════════════════════════
+  ornek-etkinlik:
+    enabled: true
+    display-name: "Örnek Etkinlik"
+    description: "Bu bir örnek etkinliktir, kendi etkinliklerinizi ekleyin!"
+    command: "example"
+    duration: 10  # Dakika
+    auto-start: true
+    start-times:
+      - "14:00"
+    discord:
+      icon: "🎪"
+      color: "#3498db"
+      image-url: ""
+
+# ═══════════════════════════════════════════════════════════
+#                    NOTLAR
+# ═══════════════════════════════════════════════════════════
+# 
+# 1. Yeni event eklemek için yukarıdaki şablonu kullanın
+# 2. 'command' değeri benzersiz olmalı
+# 3. 'start-times' 24 saat formatında (HH:MM)
+# 4. Discord renkleri hex kod olarak (#RRGGBB)
+# 5. Event'i devre dışı bırakmak için 'enabled: false'
+#

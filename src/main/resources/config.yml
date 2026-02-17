@@ -1,0 +1,119 @@
+# ╔═══════════════════════════════════════════════════════════╗
+# ║              QEvents - Modern Event System                ║
+# ║          Discord Integration & Auto Scheduler             ║
+# ╚═══════════════════════════════════════════════════════════╝
+
+# Genel Ayarlar
+settings:
+  language: "tr"  # Dil: tr (Türkçe) veya en (English)
+  auto-detect-language: false
+  debug-mode: false  # Hata ayıklama modu (geliştiriciler için)
+
+# ═══════════════════════════════════════════════════════════
+#                    DISCORD ENTEGRASYONU
+# ═══════════════════════════════════════════════════════════
+
+discord:
+  enabled: true  # Discord entegrasyonunu aktif et
+  
+  # Webhook Sistemi (ÖNERİLEN - Kolay kurulum)
+  use-webhook: true
+  
+  # Çoklu Webhook Kanalları
+  # Her embed türü için farklı kanal kullanabilirsiniz
+  # Boş bırakırsanız 'announcements' kanalını kullanır
+  webhooks:
+    announcements: "YOUR_ANNOUNCEMENT_WEBHOOK_URL_HERE"  # Ana duyuru kanalı
+    notifications: "YOUR_ANNOUNCEMENT_WEBHOOK_URL_HERE"  # Bildirim kanalı (opsiyonel)
+    status: "YOUR_ANNOUNCEMENT_WEBHOOK_URL_HERE"         # Durum güncellemeleri (opsiyonel)
+    system: "YOUR_ANNOUNCEMENT_WEBHOOK_URL_HERE"         # Sistem mesajları (opsiyonel)
+  
+  # Tek Webhook (Yedek - Yukarıdakiler boşsa kullanılır)
+  webhook-url: "YOUR_WEBHOOK_URL_HERE"
+  server-name: "Minecraft Server"
+  
+  # Embed Türleri - Hangi bildirimleri göndermek istiyorsunuz?
+  embed-types:
+    event-started: true       # 🎪 Event başladı bildirimleri
+    event-ended: true         # 🏁 Event bitti bildirimleri
+    event-upcoming: true      # ⚡ Yaklaşan event bildirimleri
+    event-notifications: true # ⏰ Event hatırlatmaları
+    system-messages: true     # 🤖 Sistem mesajları (başlatma, kapatma, reload)
+  
+  # Embed Görünüm Ayarları
+  embed:
+    enabled: true
+    color: "#3498db"  # Embed rengi (Hex kod)
+    logo-url: "https://i.imgur.com/your-logo.png"  # Sunucu logosu
+    footer-text: "QEvents - Minecraft Event System"
+    thumbnail: true  # Event resimlerini küçük resim olarak göster
+
+# ═══════════════════════════════════════════════════════════
+#                    BİLDİRİM SİSTEMLERİ
+# ═══════════════════════════════════════════════════════════
+
+# ActionBar Bildirimleri (Ekranın altında)
+actionbar:
+  enabled: true
+  duration: 10  # Saniye
+  priority: "high"  # low, medium, high
+
+# BossBar Bildirimleri (Ekranın üstünde)
+bossbar:
+  enabled: true
+  color: "BLUE"  # BLUE, GREEN, PINK, PURPLE, RED, WHITE, YELLOW
+  style: "SOLID"  # SOLID, SEGMENTED_6, SEGMENTED_10, SEGMENTED_12, SEGMENTED_20
+  duration: 10  # Saniye
+
+# Title Bildirimleri (Ekranın ortasında)
+titles:
+  enabled: true
+  fade-in: 10   # Belirme süresi (tick)
+  stay: 40      # Kalma süresi (tick)
+  fade-out: 10  # Kaybolma süresi (tick)
+
+# Ses Efektleri
+sounds:
+  enabled: true
+  event-start: "ENTITY_ENDER_DRAGON_GROWL"  # Event başlama sesi
+  event-end: "ENTITY_EXPERIENCE_ORB_PICKUP"  # Event bitme sesi
+  event-join: "ENTITY_PLAYER_LEVELUP"        # Event katılma sesi
+
+# ═══════════════════════════════════════════════════════════
+#                    OTOMATİK EVENT SİSTEMİ
+# ═══════════════════════════════════════════════════════════
+
+auto-events:
+  enabled: true
+  min-players: 1  # Minimum oyuncu sayısı (daha azsa event başlamaz)
+  
+  # Zamanlanmış Eventler (events.yml'deki start-times saatlerinde otomatik başlar)
+  scheduled: true
+  timezone: "Europe/Istanbul"  # Saat dilimi
+  
+  # Event Bildirimleri
+  notifications:
+    enabled: true
+    times: [30, 15, 5, 1]  # Dakika - Event başlamadan önce bildirim zamanları
+    
+    # Bildirim Türleri
+    chat: true       # Chat mesajı gönder
+    title: true      # Title göster
+    bossbar: true    # BossBar göster
+    actionbar: true  # ActionBar göster
+    discord: true    # Discord'a bildirim gönder
+
+# ═══════════════════════════════════════════════════════════
+#                    PERFORMANS AYARLARI
+# ═══════════════════════════════════════════════════════════
+
+performance:
+  # Async işlemler (Discord webhook çağrıları için)
+  async-discord: true
+  
+  # Cache ayarları
+  cache-event-data: true
+  cache-duration: 300  # Saniye
+  
+  # Bildirim limitleri (spam önleme)
+  max-notifications-per-minute: 10

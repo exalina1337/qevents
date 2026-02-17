@@ -1,0 +1,54 @@
+# QEvents Messages
+# All plugin messages in Turkish
+
+prefix: "&8[&6QEvents&8] "
+
+# Event Messages
+event:
+  started: "&6🎪 {event} etkinliği başladı!"
+  ended: "&c🏁 {event} etkinliği sona erdi!"
+  joined: "&a✓ {event} etkinliğine katıldınız!"
+  left: "&c✗ {event} etkinliğinden ayrıldınız!"
+  already-joined: "&cZaten bu etkinliğe katıldınız!"
+  not-joined: "&cBu etkinliğe katılmadınız!"
+  full: "&cEtkinlik dolu! Maksimum katılımcı: {max}"
+  not-active: "&cBu etkinlik aktif değil!"
+  no-active: "&eŞu anda aktif etkinlik yok!"
+  
+# Broadcast Messages
+broadcast:
+  event-starting: "&6⚡ {event} 3 saniye içinde başlayacak!"
+  player-joined: "&e{player} &7{event} etkinliğine katıldı! &8({current}/{max})"
+  
+# Titles
+titles:
+  event-started:
+    title: "&6&l🎪 ETKİNLİK BAŞLADI! 🎪"
+    subtitle: "&e{event} &7- &f/event join"
+  event-ended:
+    title: "&c&lETKİNLİK BİTTİ!"
+    subtitle: "&7{event} sona erdi"
+  joined-event:
+    title: "&a&lKATILDINIZ!"
+    subtitle: "&7{event} etkinliğine katıldınız"
+    
+# Error Messages
+errors:
+  no-permission: "&cYetkiniz yok!"
+  invalid-event: "&cGeçersiz etkinlik türü!"
+  console-only: "&cBu komut sadece konsoldan kullanılabilir!"
+  player-only: "&cBu komut sadece oyuncular tarafından kullanılabilir!"
+  
+# Help Messages
+help:
+  header: "&6&l🎪 QEvents Yardım 🎪"
+  commands:
+    - "&e/qevents &7- Aktif etkinlikleri göster"
+    - "&e/qevents list &7- Tüm etkinlik türlerini listele"
+    - "&e/event join &7- Aktif etkinliğe katıl"
+    - "&e/event leave &7- Etkinlikten ayrıl"
+  admin-header: "&c&lAdmin Komutları:"
+  admin-commands:
+    - "&c/event start <tür> &7- Etkinlik başlat"
+    - "&c/event stop <tür> &7- Etkinliği durdur"
+    - "&c/qevents reload &7- Plugini yeniden yükle"
